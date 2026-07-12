@@ -1,0 +1,29 @@
+{
+  "@odata.type": "#microsoft.graph.windowsAutopilotDeploymentProfile",
+  "displayName": "FieldTech-Autopilot-Dedicated",
+  "description": "Windows Autopilot profile for dedicated field technician devices. Uses white-glove pre-provisioning with TPM attestation and dynamic device naming.",
+  "deviceNameTemplate": "FT-%RAND:5%",
+  "deviceType": "windowsPc",
+  "language": "en-US",
+  "locale": "en-US",
+  "outOfBoxExperienceSettings": {
+    "hidePrivacySettings": true,
+    "hideEULA": true,
+    "userType": "standard",
+    "deviceUsageType": "singleUser",
+    "skipKeyboardSelectionPage": false,
+    "hideEscapeLink": true
+  },
+  "enrollmentStatusScreenSettings": {
+    "hideInstallationProgress": false,
+    "allowDeviceUseBeforeProfileAndAppInstallComplete": false,
+    "blockDeviceSetupRetryByUser": false,
+    "allowLogCollectionOnInstallFailure": true,
+    "customErrorMessage": "Device setup failed. Contact IT Support at support@triagepartners.com with the error code shown above.",
+    "installProgressTimeoutInMinutes": 60,
+    "allowDeviceUseOnInstallFailure": false
+  },
+  "extractHardwareHash": true,
+  "preprovisioningAllowed": true,
+  "roleScopeTagIds": ["0"]
+}

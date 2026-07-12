@@ -1,0 +1,83 @@
+{
+  "@odata.type": "#microsoft.graph.conditionalAccessPolicy",
+  "displayName": "CA-FieldTech-RiskLocation-Enforced",
+  "state": "enabledForReportingButNotEnforced",
+  "templateId": null,
+  "conditions": {
+    "@odata.type": "microsoft.graph.conditionalAccessConditionSet",
+    "userRiskLevels": [],
+    "signInRiskLevels": ["high", "medium"],
+    "clientAppTypes": ["browser", "mobileAppsAndDesktopClients"],
+    "servicePrincipalRiskLevels": [],
+    "insiderRiskLevels": null,
+    "users": {
+      "@odata.type": "microsoft.graph.conditionalAccessUsers",
+      "includeUsers": ["All"],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [],
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null
+    },
+    "applications": {
+      "@odata.type": "microsoft.graph.conditionalAccessApplications",
+      "includeApplications": ["All"],
+      "excludeApplications": [],
+      "includeUserActions": [],
+      "includeAuthenticationContextClassReferences": [],
+      "applicationFilter": null
+    },
+    "locations": {
+      "@odata.type": "microsoft.graph.conditionalAccessLocations",
+      "includeLocations": ["All"],
+      "excludeLocations": ["AllTrusted"]
+    },
+    "platforms": {
+      "@odata.type": "microsoft.graph.conditionalAccessPlatforms",
+      "includePlatforms": ["windows", "iOS", "android"],
+      "excludePlatforms": []
+    },
+    "deviceStates": null,
+    "devices": {
+      "@odata.type": "microsoft.graph.conditionalAccessDevices",
+      "deviceFilter": {
+        "@odata.type": "microsoft.graph.conditionalAccessFilter",
+        "mode": "include",
+        "rule": "(device.deviceOwnership -eq \"Company\") or (device.trustType -eq \"AzureAD\") or (device.trustType -eq \"Hybrid Azure AD joined\")",
+        "deviceFilterType": "rule"
+      }
+    }
+  },
+  "grantControls": {
+    "@odata.type": "microsoft.graph.conditionalAccessGrantControls",
+    "operator": "AND",
+    "builtInControls": ["mfa", "compliantDevice"],
+    "customAuthenticationFactors": [],
+    "termsOfUse": [],
+    "authenticationStrength@odata.context": null,
+    "authenticationStrength": null
+  },
+  "sessionControls": {
+    "@odata.type": "microsoft.graph.conditionalAccessSessionControls",
+    "applicationEnforcedRestrictions": null,
+    "cloudAppSecurity": null,
+    "signInFrequency": {
+      "@odata.type": "microsoft.graph.signInFrequencySessionControl",
+      "value": 1,
+      "type": "days",
+      "isEnabled": true,
+      "authenticationType": "primaryAndSecondaryAuthentication",
+      "frequencyInterval": "timeBased"
+    },
+    "persistentBrowser": {
+      "@odata.type": "microsoft.graph.persistentBrowserSessionControl",
+      "mode": "never",
+      "isEnabled": true
+    },
+    "continuousAccessEvaluation": null,
+    "disableResilienceDefaults": null,
+    "secureSignInSession": null
+  }
+}

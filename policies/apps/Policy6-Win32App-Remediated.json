@@ -1,0 +1,46 @@
+{
+  "@odata.type": "#microsoft.graph.win32LobApp",
+  "displayName": "Microsoft 365 Apps (Enterprise)",
+  "description": "Microsoft 365 Apps for Enterprise deployed via Office Deployment Tool. Includes Word, Excel, PowerPoint, Outlook, Teams, and OneDrive. Architecture-aware installation with enterprise logging.",
+  "publisher": "Microsoft Corporation",
+  "largeIcon": null,
+  "isFeatured": false,
+  "privacyInformationUrl": "https://privacy.microsoft.com/en-us/privacystatement",
+  "informationUrl": "https://docs.microsoft.com/en-us/deployoffice/about-office-deployment-tool",
+  "owner": "IT Department",
+  "developer": "Microsoft Corporation",
+  "notes": "Repackaged from ODT. Detection script handles x64/x86 registry redirection. Requires TPM and BitLocker for compliance.",
+  "installExperience": {
+    "runAsAccount": "system",
+    "deviceRestartBehavior": "basedOnReturnCode"
+  },
+  "returnCodes": [
+    { "returnCode": 0, "type": "success" },
+    { "returnCode": 3010, "type": "softReboot" },
+    { "returnCode": 1641, "type": "hardReboot" },
+    { "returnCode": 1618, "type": "retry" },
+    { "returnCode": 1603, "type": "failed" },
+    { "returnCode": 1619, "type": "failed" },
+    { "returnCode": 1, "type": "failed" }
+  ],
+  "msiInformation": null,
+  "setupFilePath": "setup.exe",
+  "installCommandLine": "powershell.exe -ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File \"Install-TriageApp.ps1\" -AppName \"M365Apps\" -InstallerPath \"setup.exe\" -ConfigXml \"configuration.xml\"",
+  "uninstallCommandLine": "powershell.exe -ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File \"Install-TriageApp.ps1\" -AppName \"M365Apps\" -Uninstall",
+  "applicableArchitectures": "x64,x86",
+  "minimumSupportedOperatingSystem": {
+    "v10_1607": true
+  },
+  "rules": [
+    {
+      "@odata.type": "#microsoft.graph.win32LobAppRegistryRule",
+      "ruleType": "detection",
+      "check32BitOn64System": true,
+      "keyPath": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\O365ProPlusRetail - en-us",
+      "valueName": "DisplayVersion",
+      "operationType": "string",
+      "operator": "greaterThanOrEqual",
+      "comparisonValue": "16.0.17000.00000"
+    }
+  ]
+}

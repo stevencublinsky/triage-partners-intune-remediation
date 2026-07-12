@@ -1,0 +1,25 @@
+{
+  "@odata.type": "#microsoft.graph.roleDefinition",
+  "displayName": "Field Operations Viewer",
+  "description": "Read-only access to field technician device status, compliance policies, and support metrics. Scoped to field technician device groups.",
+  "isBuiltIn": false,
+  "rolePermissions": [
+    {
+      "@odata.type": "microsoft.graph.rolePermission",
+      "resourceActions": [
+        {
+          "@odata.type": "microsoft.graph.resourceAction",
+          "allowedResourceActions": [
+            "Microsoft.Intune/ManagedDevices/Read",
+            "Microsoft.Intune/ManagedDevices/ReadDeviceRemoteActionLogs",
+            "Microsoft.Intune/DeviceCompliancePolicies/Read",
+            "Microsoft.Intune/DeviceCompliancePolicies/ReadDeviceSettingStateSummaries",
+            "Microsoft.Intune/Reports/Read",
+            "Microsoft.Intune/Reports/ReadEndpointAnalytics"
+          ],
+          "notAllowedResourceActions": []
+        }
+      ]
+    }
+  ]
+}

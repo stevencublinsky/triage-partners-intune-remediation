@@ -1,0 +1,55 @@
+{
+  "@odata.type": "#microsoft.graph.windows10CompliancePolicy",
+  "displayName": "FieldTech-DeviceCompliance-Hardened",
+  "description": "Hardened device compliance baseline for field technicians. Enforces alphanumeric passwords, short inactivity lock, TPM-backed BitLocker, and current OS patch level.",
+  "passwordRequired": true,
+  "passwordBlockSimple": true,
+  "passwordRequiredToUnlockFromIdle": true,
+  "passwordMinutesOfInactivityBeforeLock": 5,
+  "passwordExpirationDays": 90,
+  "passwordMinimumLength": 8,
+  "passwordMinimumCharacterSetCount": 3,
+  "passwordRequiredType": "alphanumeric",
+  "passwordPreviousPasswordBlockCount": 5,
+  "requireHealthyDeviceReport": true,
+  "osMinimumVersion": "10.0.19045",
+  "osMaximumVersion": null,
+  "mobileOsMinimumVersion": null,
+  "mobileOsMaximumVersion": null,
+  "validOperatingSystemBuildRanges": [],
+  "secureBootEnabled": true,
+  "codeIntegrityEnabled": true,
+  "storageRequireEncryption": true,
+  "tpmRequired": true,
+  "bitLockerEnabled": true,
+  "defenderEnabled": true,
+  "defenderVersion": null,
+  "signatureOutOfDate": true,
+  "rtaEnabled": true,
+  "antivirusRequired": true,
+  "antiSpywareRequired": true,
+  "deviceThreatProtectionEnabled": true,
+  "deviceThreatProtectionRequiredSecurityLevel": "secured",
+  "activeFirewallRequired": true,
+  "defenderRequireRealTimeMonitoring": true,
+  "defenderRequireBehaviorMonitoring": true,
+  "defenderRequireNetworkInspectionSystem": true,
+  "defenderRequireAntispyware": true,
+  "defenderRequireAntivirus": true,
+  "scheduledActionsForRule": [
+    {
+      "ruleName": "PasswordRequired",
+      "scheduledActionConfigurations": [
+        {
+          "actionType": "block",
+          "gracePeriodHours": 24
+        },
+        {
+          "actionType": "retire",
+          "gracePeriodHours": 72
+        }
+      ]
+    }
+  ],
+  "roleScopeTagIds": ["0"]
+}

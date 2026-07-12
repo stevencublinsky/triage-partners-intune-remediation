@@ -1,0 +1,26 @@
+{
+  "documentation": "WinGet Package Identifier Corrections for Policy 6",
+  "findings": [
+    {
+      "originalIdentifier": "Microsoft.Office365ProPlus",
+      "status": "INVALID",
+      "reason": "Package ID does not exist in Microsoft WinGet repository",
+      "correctedIdentifier": null,
+      "correctedDeploymentMethod": "Win32 app via Office Deployment Tool (ODT)",
+      "reference": "https://docs.microsoft.com/en-us/deployoffice/overview-office-deployment-tool"
+    },
+    {
+      "originalIdentifier": "Microsoft.Teams",
+      "status": "CORRECTED",
+      "correctedIdentifier": "Microsoft.Teams",
+      "notes": "Valid for machine-wide installer. Must use EXE installer with /s silent switch for system context."
+    },
+    {
+      "originalIdentifier": "Microsoft.OneDrive",
+      "status": "CORRECTED",
+      "correctedIdentifier": "Microsoft.OneDrive",
+      "notes": "Valid. Use /allusers switch for per-machine install in system context."
+    }
+  ],
+  "recommendation": "For enterprise deployments, always repackage Office as Win32 app using ODT with custom configuration.xml. WinGet is suitable only for standalone apps (Teams, OneDrive) with simple silent install parameters."
+}
