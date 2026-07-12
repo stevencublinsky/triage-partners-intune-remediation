@@ -1,0 +1,31 @@
+# PowerShell
+*.log
+*.bak
+*.tmp
+$null
+
+# Intune packaging
+*.intunewin
+
+# Certificates
+*.pfx
+*.p12
+*.cer
+*.pem
+
+# Local config
+local.config.ps1
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+test-results/
+coverage/
